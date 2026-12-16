@@ -27,4 +27,5 @@
 </tr>
 <?php endforeach; ?>
 </table>
+<a href="/salaire"> gere salaire</a>
 <?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
