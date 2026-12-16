@@ -1,5 +1,5 @@
 <?php ob_start(); ?>
-<h1>Liste des étudiants</h1>
+<h1>Liste des interventions</h1>
 <table>
 
 <tr><th>id_intevention</th><th>id</th><th>id_tracteur</th><th>date_debut</th><th>date_fin</th><th>heure_debut</th>
@@ -20,5 +20,5 @@
 </tr>
 <?php endforeach; ?>
 </table>
-<a href="/formulaire"><button type="button">Ajouter</button></a>
+<a href="/panne"><button type="button">voir </button></a>
 <?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
