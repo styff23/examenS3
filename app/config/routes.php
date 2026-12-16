@@ -15,5 +15,6 @@ Flight::route('POST /formulaire', [EtudiantController::class, 'enregistrer']);
 // Protégées (connexion requise)
 Flight::group('', function () {
     Flight::route('GET /',                      [EtudiantController::class, 'index']);
+    Flight::route('GET /montant',                      [EtudiantController::class, 'benefice']);
     Flight::route('GET /etudiant/@id:[0-9]+',   [EtudiantController::class, 'show']);
 }, [new AuthMiddleware()]);
