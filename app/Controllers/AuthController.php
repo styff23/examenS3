@@ -39,4 +39,9 @@ class AuthController
     {
          Flight::render('panne');
     }
+
+     public function sale(): void
+    {
+         Flight::render('salaire');
+    }
 }
