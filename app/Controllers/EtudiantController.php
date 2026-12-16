@@ -15,12 +15,17 @@ class EtudiantController
         'date' => $date,
     ]);
 }
+
 public function salaire(): void
 {
     $model = new EtudiantModel(Flight::db());
+    $q = Flight::request()->query;
+
     Flight::render('salaire', [
         'etudiants' => $model->afficheALL(),
-        'min' => Flight::request()->query->min ?? '',
+        'min' => $q->min ?? '',
+        'taux_min' => is_numeric($q->taux_min) ? (float) $q->taux_min : 6,
+        'taux_max' => is_numeric($q->taux_max) ? (float) $q->taux_max : 20,
     ]);
 }
      
