@@ -3,7 +3,7 @@
 <table>
 
 <tr><th>id_intevention</th><th>id</th><th>id_tracteur</th><th>date_debut</th><th>date_fin</th><th>heure_debut</th>
-<th>heure_fin</th><th>prix_travail</th><th>prix_gasoalle</th><th>id_parcelle</th></tr>
+<th>heure_fin</th><th>prix_travail</th><th>prix_gasolle</th><th>id_parcelle</th><th>Benefice</th></tr>
 <?php foreach ($etudiants as $e): ?>
 <tr>
   <td><?= $e['id_intevention'] ?></td>
@@ -16,6 +16,7 @@
   <td><?= htmlspecialchars($e['prix_travail']) ?></td>
   <td><?= htmlspecialchars($e['prix_gasoalle']) ?></td>
   <td><?= htmlspecialchars($e['id_parcelle']) ?></td>
+  <td><?= htmlspecialchars($e['prix_travail'] - $e['prix_gasoalle']) ?></td>
 
 </tr>
 <?php endforeach; ?>
