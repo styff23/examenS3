@@ -11,6 +11,12 @@ class EtudiantController
         $model = new EtudiantModel(Flight::db());
         Flight::render('liste', ['etudiants' => $model->afficheALL()]);
     }
+     
+    public function benefice(): void
+    {
+        $model = new EtudiantModel(Flight::db());
+        Flight::render('montant', ['benefices' => $model->beneficeParJour()]);
+    }
 
     // Flight transmet les paramètres d'URL sous forme de chaîne
     public function show(string $id): void
