@@ -35,4 +35,8 @@ class AuthController
     {
          Flight::render('formulaire');
     }
+      public function panne(): void
+    {
+         Flight::render('panne');
+    }
 }
