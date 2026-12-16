@@ -9,12 +9,14 @@ Flight::route('POST /login',  [AuthController::class, 'login']);
 Flight::route('GET /logout',  [AuthController::class, 'logout']);
 
 
-Flight::route('POST /formulaire', [EtudiantController::class, 'enregistrer']);
+Flight::route('GET /formulaire', [AuthController::class, 'formulaire']);
+Flight::route('POST /formulaire', [EtudiantController::class, 'ajouterIntervention']);
+
 Flight::route('GET /panne', [EtudiantController::class, 'Affichepanne']);
 
 // Protégées (connexion requise)
 Flight::group('', function () {
-    Flight::route('GET /',                      [EtudiantController::class, 'index']);
+    Flight::route('GET /',                      [EtudiantController::class, 'index2']);
     Flight::route('GET /montant',                      [EtudiantController::class, 'benefice']);
     Flight::route('GET /etudiant/@id:[0-9]+',   [EtudiantController::class, 'show']);
 }, [new AuthMiddleware()]);
