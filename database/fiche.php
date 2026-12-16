@@ -1,0 +1,85 @@
+<?php
+// Crée la base SQLite et quelques données : php database/base.php
+$pdo = new PDO('sqlite:' . __DIR__ . '/app.sqlite');
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+// Création des tables
+$pdo->exec('DROP TABLE IF EXISTS chauffeur');
+$pdo->exec('CREATE TABLE chauffeur (
+    id INTEGER PRIMARY KEY,
+    nom TEXT NOT NULL
+)');
+
+$pdo->exec('DROP TABLE IF EXISTS tracteur');
+$pdo->exec('CREATE TABLE tracteur (
+    id_tracteur INTEGER PRIMARY KEY
+)');
+
+$pdo->exec('DROP TABLE IF EXISTS etat');
+$pdo->exec('CREATE TABLE etat (
+    id_etat INTEGER PRIMARY KEY,
+    etat TEXT NOT NULL
+)');
+
+$pdo->exec('DROP TABLE IF EXISTS etat_tracteur');
+$pdo->exec('CREATE TABLE etat_tracteur (
+    date_debut TEXT NOT NULL,
+    date_fin TEXT,
+    id_tracteur INTEGER NOT NULL,
+    id_etat INTEGER NOT NULL
+)');
+
+$pdo->exec('DROP TABLE IF EXISTS intervention');
+$pdo->exec('CREATE TABLE intervention (
+    id_intevention INTEGER PRIMARY KEY AUTOINCREMENT,
+    id INTEGER NOT NULL,
+    id_tracteur INTEGER NOT NULL,
+    date_debut TEXT NOT NULL,
+    date_fin TEXT,
+    heure_debut TEXT NOT NULL,
+    heure_fin TEXT,
+    prix_travail NUMERIC NOT NULL,
+    prix_gasoalle NUMERIC NOT NULL
+)');
+
+// Insertion des données
+
+// chauffeur
+$st = $pdo->prepare('INSERT INTO chauffeur (id, nom) VALUES (?,?)');
+foreach ([
+    [1, 'Rakoto'],
+    [2, 'Rabe'],
+    [3, 'Randria'],
+] as $row) { $st->execute($row); }
+
+// tracteur
+$st = $pdo->prepare('INSERT INTO tracteur (id_tracteur) VALUES (?)');
+foreach ([
+    [1],
+    [2],
+    [3],
+] as $row) { $st->execute($row); }
+
+// etat
+$st = $pdo->prepare('INSERT INTO etat (id_etat, etat) VALUES (?,?)');
+foreach ([
+    [1, 'disponible'],
+    [2, 'panne'],
+    [3, 'service'],
+] as $row) { $st->execute($row); }
+
+// etat_tracteur
+$st = $pdo->prepare('INSERT INTO etat_tracteur (date_debut, date_fin, id_tracteur, id_etat) VALUES (?,?,?,?)');
+foreach ([
+    ['2026-12-01', '2026-12-10', 1, 1],
+    ['2026-12-11', null, 2, 2],
+    ['2026-12-15', null, 3, 3],
+] as $row) { $st->execute($row); }
+
+// intervention
+$st = $pdo->prepare('INSERT INTO intervention (id, id_tracteur, date_debut, date_fin, heure_debut, heure_fin, prix_travail, prix_gasoalle) VALUES (?,?,?,?,?,?,?,?)');
+foreach ([
+    [2, 2, '2026-12-14', '2026-12-14', '08:00:00', '16:30:00', 250000, 80000],
+] as $row) { $st->execute($row); }
+
+echo "Base créée : database/app.sqlite\n";
