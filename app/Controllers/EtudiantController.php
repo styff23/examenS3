@@ -11,6 +11,15 @@ class EtudiantController
         $model = new EtudiantModel(Flight::db());
         Flight::render('liste', ['etudiants' => $model->afficheALL()]);
     }
+    public function index2(): void
+{
+    $model = new EtudiantModel(Flight::db());
+    $date = Flight::request()->query->date ?? '';
+    Flight::render('liste', [
+        'etudiants' => $model->afficheALL($date),
+        'date' => $date,
+    ]);
+}
      
     public function benefice(): void
     {
@@ -50,6 +59,25 @@ class EtudiantController
 
     $model = new EtudiantModel(Flight::db());
     $model->insert($nom, $prenom, $email,$promo);
+
+    Flight::redirect('/');
+}
+
+public function ajouterIntervention(): void
+{
+    $d = Flight::request()->data;
+
+    (new EtudiantModel(Flight::db()))->insertIntervention(
+        (int) $d->id,
+        (int) $d->id_tracteur,
+        $d->date_debut,
+        $d->date_fin ?: null,
+        $d->heure_debut,
+        $d->heure_fin ?: null,
+        (float) $d->prix_travail,
+        (float) $d->prix_gasoalle,
+        (int) $d->id_parcelle
+    );
 
     Flight::redirect('/');
 }
