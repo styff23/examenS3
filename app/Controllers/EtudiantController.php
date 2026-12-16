@@ -12,6 +12,12 @@ class EtudiantController
         Flight::render('liste', ['etudiants' => $model->afficheALL()]);
     }
 
+    public function Affichepanne(): void
+    {
+        $model = new EtudiantModel(Flight::db());
+        Flight::render('panne', ['etat' => $model->afficheP()]);
+    }
+
     // Flight transmet les paramètres d'URL sous forme de chaîne
     public function show(string $id): void
     {
