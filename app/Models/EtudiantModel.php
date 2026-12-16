@@ -29,6 +29,10 @@ class EtudiantModel
     return (int) $this->db->lastInsertId();
 }
 
+public function afficheSal() : array
+{
+    return $this->db->query('SELECT * FROM intervention ORDER BY id_intevention')->fetchAll();
+}
 
 
 
