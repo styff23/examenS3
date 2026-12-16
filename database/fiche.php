@@ -29,6 +29,13 @@ $pdo->exec('CREATE TABLE etat_tracteur (
     id_etat INTEGER NOT NULL
 )');
 
+$pdo->exec('DROP TABLE IF EXISTS parcelle');
+$pdo->exec('CREATE TABLE parcelle (
+    id_parcelle INTEGER PRIMARY KEY,
+    nom_parcelle TEXT NOT NULL,
+    ha_parcele NUMERIC NOT NULL
+)');
+
 $pdo->exec('DROP TABLE IF EXISTS intervention');
 $pdo->exec('CREATE TABLE intervention (
     id_intevention INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -39,7 +46,8 @@ $pdo->exec('CREATE TABLE intervention (
     heure_debut TEXT NOT NULL,
     heure_fin TEXT,
     prix_travail NUMERIC NOT NULL,
-    prix_gasoalle NUMERIC NOT NULL
+    prix_gasoalle NUMERIC NOT NULL,
+    id_parcelle INTEGER NOT NULL
 )');
 
 // Insertion des données
@@ -76,10 +84,18 @@ foreach ([
     ['2026-12-15', null, 3, 3],
 ] as $row) { $st->execute($row); }
 
-// intervention
-$st = $pdo->prepare('INSERT INTO intervention (id, id_tracteur, date_debut, date_fin, heure_debut, heure_fin, prix_travail, prix_gasoalle) VALUES (?,?,?,?,?,?,?,?)');
+// parcelle
+$st = $pdo->prepare('INSERT INTO parcelle (id_parcelle, nom_parcelle, ha_parcele) VALUES (?,?,?)');
 foreach ([
-    [2, 2, '2026-12-14', '2026-12-14', '08:00:00', '16:30:00', 250000, 80000],
+    [1, 'Parcelle Nord', 2.5],
+    [2, 'Parcelle Sud', 4],
+    [3, 'Parcelle Est', 1.75],
+] as $row) { $st->execute($row); }
+
+// intervention
+$st = $pdo->prepare('INSERT INTO intervention (id, id_tracteur, date_debut, date_fin, heure_debut, heure_fin, prix_travail, prix_gasoalle, id_parcelle) VALUES (?,?,?,?,?,?,?,?,?)');
+foreach ([
+    [2, 2, '2026-12-14', '2026-12-14', '08:00:00', '16:30:00', 250000, 80000, 1],
 ] as $row) { $st->execute($row); }
 
 echo "Base créée : database/app.sqlite\n";
