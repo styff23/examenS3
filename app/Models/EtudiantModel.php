@@ -31,6 +31,6 @@ class EtudiantModel
 
 public function afficheALL() : array
 {
-    return $this->db->query('SELECT * FROM chaufeur ORDER BY id')->fetchAll();
+    return $this->db->query('SELECT * FROM  intervention ORDER BY id_intevention')->fetchAll();
 }
 }
