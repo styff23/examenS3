@@ -6,11 +6,6 @@ use Flight;
 
 class EtudiantController
 {
-    public function index(): void
-    {
-        $model = new EtudiantModel(Flight::db());
-        Flight::render('liste', ['etudiants' => $model->afficheALL()]);
-    }
     public function index2(): void
 {
     $model = new EtudiantModel(Flight::db());
@@ -18,6 +13,14 @@ class EtudiantController
     Flight::render('liste', [
         'etudiants' => $model->afficheALL($date),
         'date' => $date,
+    ]);
+}
+public function salaire(): void
+{
+    $model = new EtudiantModel(Flight::db());
+    Flight::render('salaire', [
+        'etudiants' => $model->afficheALL(),
+        'min' => Flight::request()->query->min ?? '',
     ]);
 }
      
