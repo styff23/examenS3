@@ -1,13 +1,22 @@
 <?php ob_start(); ?>
 <h1>Liste des étudiants</h1>
 <table>
-<tr><th>id_comande</th><th>id_livreur</th><th>Prénom</th><th>Promo</th><th></th></tr>
+
+<tr><th>id_intevention</th><th>id</th><th>id_tracteur</th><th>date_debut</th><th>date_fin</th><th>heure_debut</th>
+<th>heure_fin</th><th>prix_travail</th><th>prix_gasoalle</th><th>id_parcelle</th></tr>
 <?php foreach ($etudiants as $e): ?>
 <tr>
-  <td><?= $e['id'] ?></td>
-  <td><?= htmlspecialchars($e['nom']) ?></td>
+  <td><?= $e['id_intevention'] ?></td>
+  <td><?= htmlspecialchars($e['id']) ?></td>
+  <td><?= htmlspecialchars($e['id_tracteur']) ?></td>
+  <td><?= htmlspecialchars($e['date_debut']) ?></td>
+  <td><?= htmlspecialchars($e['date_fin']) ?></td>
+  <td><?= htmlspecialchars($e['heure_debut']) ?></td>
+  <td><?= htmlspecialchars($e['heure_fin']) ?></td>
+  <td><?= htmlspecialchars($e['prix_travail']) ?></td>
+  <td><?= htmlspecialchars($e['prix_gasoalle']) ?></td>
+  <td><?= htmlspecialchars($e['id_parcelle']) ?></td>
 
-  <td><a href="/etudiant/<?= $e['id_commande'] ?>">Voir la fiche</a></td>
 </tr>
 <?php endforeach; ?>
 </table>
