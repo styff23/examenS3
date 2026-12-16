@@ -33,4 +33,9 @@ public function afficheALL() : array
 {
     return $this->db->query('SELECT * FROM  intervention ORDER BY id_intevention')->fetchAll();
 }
+
+public function afficheP() : array
+{
+    return $this->db->query('SELECT * FROM  etat_tracteur as et join etat e on et.id_etat=e.id_etat ORDER BY id_tracteur')->fetchAll();
+}
 }
