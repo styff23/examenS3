@@ -33,17 +33,4 @@ public function afficheALL() : array
 {
     return $this->db->query('SELECT * FROM  intervention ORDER BY id_intevention')->fetchAll();
 }
-public function beneficeParJour(): array
-{
-    $sql = 'SELECT date_debut AS jour,
-                   COUNT(*) AS nb_interventions,
-                   SUM(prix_travail) AS total_travail,
-                   SUM(prix_gasoalle) AS total_gasoil,
-                   SUM(prix_travail - prix_gasoalle) AS benefice
-            FROM intervention
-            GROUP BY date_debut
-            ORDER BY date_debut';
-
-    return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-}
 }
