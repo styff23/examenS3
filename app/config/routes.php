@@ -8,9 +8,9 @@ Flight::route('GET /login',   [AuthController::class, 'showLogin']);
 Flight::route('POST /login',  [AuthController::class, 'login']);
 Flight::route('GET /logout',  [AuthController::class, 'logout']);
 
-Flight::route('GET /formulaire',  [AuthController::class, 'formulaire']);
 
 Flight::route('POST /formulaire', [EtudiantController::class, 'enregistrer']);
+Flight::route('GET /panne', [EtudiantController::class, 'Affichepanne']);
 
 // Protégées (connexion requise)
 Flight::group('', function () {
